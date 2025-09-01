@@ -1,0 +1,20 @@
+<div class="modal-overlay" (click)="onClose()"></div>
+
+<div class="modal">
+  <div class="modal-header">
+    <h2>Login</h2>
+    <button class="close-btn" (click)="onClose()">×</button>
+  </div>
+
+  <div class="modal-body">
+    <form (ngSubmit)="onSubmit()">
+      <label for="username">Username</label>
+      <input id="username" [(ngModel)]="username" name="username" required />
+
+      <label for="password">Password</label>
+      <input id="password" type="password" [(ngModel)]="password" name="password" required />
+
+      <button type="submit" class="submit-btn">Login</button>
+    </form>
+  </div>
+</div>

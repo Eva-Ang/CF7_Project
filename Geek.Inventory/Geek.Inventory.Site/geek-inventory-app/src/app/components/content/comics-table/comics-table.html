@@ -1,0 +1,51 @@
+
+
+@if (loading()) {
+  <div>Loading...</div>
+}
+
+@if (error()) {
+  <div>{{ error() }}</div>
+}
+
+@if (!loading() && !error() && data().length > 0) {
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Greek Title</th>
+      <th>Original Title</th>
+      <th>Year</th>
+      <th>Publisher</th>
+      <th>Author</th>
+      <th>Vol.</th>
+      <th>Part</th>
+      <th>Series</th>
+      <th>Language</th>
+      <th>Comments</th>
+      <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+      @for (item of data(); track item.id) {
+        <tr>
+          <td>{{ item.id }}</td>
+          <td>{{ item.greekTitle }}</td>
+          <td>{{ item.originalTitle }}</td>
+          <td>{{ item.year }}</td>
+          <td>{{ item.publisher }}</td>
+          <td>{{ item.author }}</td>
+          <td>{{ item.seriesNumber }}</td>
+          <td>{{ item.partNumber }}</td>
+          <td>{{ item.series }}</td>
+          <td>{{ item.languageName }}</td>
+          <td>{{ item.comments }}</td>
+          <td>
+            <button (click)="openEdit(item)">Edit</button>
+            <button (click)="deleteItem(item)">Delete</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}

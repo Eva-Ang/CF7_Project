@@ -1,0 +1,14 @@
+<app-app-header></app-app-header>
+
+@if (isModalOpen) {
+  <app-login-dialog
+    (login)="handleLogin()"
+    (close)="isModalOpen = false">
+  </app-login-dialog>
+}
+
+@if (isLoggedIn) {
+  <app-main-content></app-main-content>
+}
+
+<router-outlet/>

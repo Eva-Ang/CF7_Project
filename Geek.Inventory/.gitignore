@@ -1,0 +1,115 @@
+## === .NET / ASP.NET Core ===
+
+# Build outputs
+[Bb]in/
+[Oo]bj/
+out/
+publish/
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Local secrets (User Secrets)
+**/secrets.json
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# Dotnet tooling logs
+*.log
+
+# Test results
+*.trx
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+
+# Coverage results
+*.coverage
+*.coveragexml
+
+## === Rider / JetBrains ===
+
+# Rider workspace/session (should not be committed)
+.idea
+.idea/**/workspace.xml
+.idea/**/tasks.xml
+.idea/**/usage.statistics.xml
+.idea/**/dictionaries/
+.idea/**/shelf/
+
+# Keep other .idea project metadata if you want, or ignore entire .idea:
+# Uncomment to ignore all Rider project metadata:
+# .idea/
+
+# Rider caches (if accidentally created in repo)
+.idea/.idea.DotSettings.user
+
+## === Visual Studio / general IDEs ===
+
+.vs/
+*.vsp
+*.vspscc
+*.vssscc
+
+# MonoDevelop / Xamarin Studio
+*.userprefs
+
+## === Misc build artifacts ===
+
+*_i.c
+*_p.c
+*_h.h
+*.ilk
+*.meta
+*.obj
+*.iobj
+*.pch
+*.pdb
+*.ipdb
+*.pgc
+*.pgd
+*.rsp
+*.sbr
+*.tlb
+*.tli
+*.tlh
+*.tmp
+*.tmp_proj
+
+## === Package folders ===
+
+# Node (if using embedded frontend)
+node_modules/
+
+## === Environment/config files ===
+
+# dotenv
+.env
+.env.*
+
+## === OS artifacts ===
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+## === Optional / tool-specific extras ===
+
+# NCrunch
+_ncrunch_*
+.*crunch*.local.xml
+nCrunchTemp_*
+
+# NUnit / MSTest / other test frameworks
+*.VisualState.xml
+TestResult.xml
+nunit-*.xml
+
+# Rider/DotCover settings (if you accidentally include)
+*.DotSettings.user

@@ -1,0 +1,108 @@
+<main>
+  @if (editModalOpen()) {
+    <div class="modal-overlay">
+      <div class="modal-content">
+        <h3>Edit Comic</h3>
+
+        <form (ngSubmit)="saveEdit()">
+          <label>Greek Title: <input [(ngModel)]="selectedItem().greekTitle" name="greekTitle"></label><br>
+          <label>Original Title: <input [(ngModel)]="selectedItem().originalTitle" name="originalTitle"></label><br>
+          <label>Year: <input [(ngModel)]="selectedItem().year" name="year"></label><br>
+          <label>Publisher: <input [(ngModel)]="selectedItem().publisher" name="publisher"></label><br>
+          <label>Author: <input [(ngModel)]="selectedItem().author" name="author"></label><br>
+          <label>Volume: <input [(ngModel)]="selectedItem().seriesNumber" name="seriesNumber"></label><br>
+          <label>Part: <input [(ngModel)]="selectedItem().partNumber" name="partNumber"></label><br>
+          <label>Series: <input [(ngModel)]="selectedItem().series" name="series"></label><br>
+          <label>Language: <input [(ngModel)]="selectedItem().languageName" name="languageName"></label><br>
+          <label>Comments: <textarea [(ngModel)]="selectedItem().comments" name="comments"></textarea></label><br>
+
+          <button type="submit">Save</button>
+          <button type="button" (click)="closeEditModal()">Cancel</button>
+        </form>
+      </div>
+    </div>
+  }
+
+  @if (insertModalOpen()) {
+    <div class="modal-overlay">
+      <div class="modal-content">
+        <h3>Add Comic</h3>
+
+        <form (ngSubmit)="submitNewComic()">
+          <label>Greek Title: <input [(ngModel)]="newComic().greekTitle" name="greekTitle"></label><br>
+          <label>Original Title: <input [(ngModel)]="newComic().originalTitle" name="originalTitle"></label><br>
+          <label>Year: <input [(ngModel)]="newComic().year" name="year"></label><br>
+          <label>
+            Publisher:
+            <select [(ngModel)]="newComic().publisher" name="languageName">
+              @for (p of publishers; track p) {
+                <option [value]="p.companyName">{{ p.companyName }}</option>
+              }
+            </select>
+          </label><br>
+          <label>
+            Author:
+            <select [(ngModel)]="newComic().author" name="languageName">
+              @for (a of authors; track a) {
+                <option [value]="a.firstName + ' ' + a.lastName">{{ a.firstName + ' ' + a.lastName }}</option>
+              }
+            </select>
+          </label><br>
+          <label>Volume: <input [(ngModel)]="newComic().seriesNumber" name="seriesNumber"></label><br>
+          <label>Part: <input [(ngModel)]="newComic().partNumber" name="partNumber"></label><br>
+          <label>
+            Series:
+            <select [(ngModel)]="newComic().series" name="languageName">
+              @for (s of series; track s) {
+                <option [value]="s.seriesName">{{ s.seriesName }}</option>
+              }
+            </select>
+          </label><br>
+          <label>
+            Language:
+            <select [(ngModel)]="newComic().languageName" name="languageName">
+              @for (lang of languages; track lang) {
+                <option [value]="lang.languageName">{{ lang.languageName }}</option>
+              }
+            </select>
+          </label><br>
+          <label>Comments: <textarea [(ngModel)]="newComic().comments" name="comments"></textarea></label><br>
+
+          <button type="submit">Insert</button>
+          <button type="button" (click)="closeCreateModal()">Cancel</button>
+        </form>
+      </div>
+    </div>
+  }
+
+  @if (isActionModalOpen()) {
+    <div class="modal-overlay">
+      <div class="modal-content">
+        <span class="close" (click)="closeActionModal()">&times;</span>
+        <h2>Add {{ currentActionType }}</h2>
+        <label>
+          {{ currentActionType }} Name:
+          <input [(ngModel)]="inputActionValue" />
+        </label>
+        <div class="actions">
+          <button (click)="saveAction()">Save</button>
+          <button (click)="closeActionModal()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <app-actions-row
+    (createComicRequested)="createComic()"
+    (openActionModal)="openActionModal($event)"
+  ></app-actions-row>
+  <app-comics-table
+    (editRequested)="updateEntry($event.item)"
+    (deleteRequested)="deleteEntry($event.item)"
+    [data]="data"
+    [loading]="loading"
+    [error]="error"
+  >
+  </app-comics-table>
+</main>
+
